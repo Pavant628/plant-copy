@@ -7,6 +7,20 @@ const config = {
 };
 
 module.exports = {
+  babel: {
+    plugins: [
+      [
+        'module-resolver',
+        {
+          root: ['./src'],
+          alias: {
+            '@': './src',
+          },
+          extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
+        },
+      ],
+    ],
+  },
   webpack: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
