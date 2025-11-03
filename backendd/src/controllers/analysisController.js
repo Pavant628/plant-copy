@@ -67,7 +67,10 @@ export async function analyzeBase64(req, res, next) {
 
     try {
       await DiseaseAnalysis.create(analysis);
-    } catch {}
+    } catch (err) {
+      console.error('Database save error:', err);
+      return res.status(500).json({ success: false, message: 'Database save failed', error: err.message });
+    }
 
     res.json({ success: true, analysis, message: 'Analysis completed successfully' });
   } catch (err) {
@@ -88,7 +91,10 @@ export async function analyzeUpload(req, res, next) {
 
     try {
       await DiseaseAnalysis.create(analysis);
-    } catch {}
+    } catch (err) {
+      console.error('Database save error:', err);
+      return res.status(500).json({ success: false, message: 'Database save failed', error: err.message });
+    }
 
     res.json({ success: true, analysis, message: 'Analysis completed successfully' });
   } catch (err) {

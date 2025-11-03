@@ -41,14 +41,10 @@ app.use((err, _req, res, _next) => {
   res.status(err.status || 500).json({ success: false, message: err.message || 'Server error' });
 });
 
-// Start server after DB connection
-connectDB()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Server listening on http://localhost:${PORT}`);
-    });
-  })
-  .catch((err) => {
-    console.error('Failed to start server:', err);
-    process.exit(1);
-  });
+// Initialize DB connection on cold start (no process exit in serverless)
+connectDB().catch((err) => {
+  console.error('MongoDB connection initialization error:', err);
+});
+
+export default app;
+

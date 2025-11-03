@@ -1,17 +1,19 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 export async function connectDB() {
-  const mongoUrl = process.env.MONGO_URL || 'mongodb://localhost:27017';
-  const dbName = process.env.DB_NAME || 'plant_disease_db';
-  const full = `${mongoUrl}/${dbName}`;
+  const mongoUrl =
+    process.env.MONGO_URL 
+
   try {
-    await mongoose.connect(full, {
+    await mongoose.connect(mongoUrl, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
       serverSelectionTimeoutMS: 10000,
     });
-    console.log('MongoDB connected:', full);
+    console.log("✅ MongoDB Atlas connected successfully!");
     return true;
   } catch (e) {
-    console.error('MongoDB connection error:', e.message);
+    console.error("❌ MongoDB connection error:", e.message);
     return false;
   }
 }
